@@ -28,7 +28,7 @@ EPISODI = {
         richiamo="5 dicembre 1914 · 112 anni fa",
         titolo="L'Endurance lasciò l'ultimo porto del mondo.",
         sotto="Per diciassette mesi nessuno seppe più nulla di quei 28 uomini.",
-        foto="14_endurance_hurley.jpg", credito="Foto Frank Hurley, 1915 · pubblico dominio",
+        foto="14_endurance_hurley.jpg", ritaglio=(0, 40, 1500, 887), credito="Foto Frank Hurley, 1915 · pubblico dominio",
         s2_titolo="Grytviken, Georgia del Sud", s2_sotto="L'ultimo legame con la civiltà",
         s2_testo=("Il 5 dicembre 1914 la nave di Shackleton salpa verso l'Antartide. «Il cigolio "
                   "dell'argano spezzò per noi l'ultimo legame con la civiltà», scriverà lui. "
@@ -46,7 +46,7 @@ EPISODI = {
         richiamo="14 dicembre 1911 · 115 anni fa",
         titolo="Al Polo Sud Amundsen lasciò una lettera per il suo re.",
         sotto="E chiese al suo rivale di portarla a casa.",
-        foto="15_polheim_bjaaland.jpg", credito="Foto Olav Bjaaland, dicembre 1911 · pubblico dominio",
+        foto="15_polheim_bjaaland.jpg", ritaglio=(0, 80, 1372, 855), credito="Foto Olav Bjaaland, dicembre 1911 · pubblico dominio",
         s2_titolo="Polheim, dicembre 1911", s2_sotto="La tenda lasciata al Polo Sud",
         s2_testo=("Il 14 dicembre Amundsen arriva per primo al Polo. Prima di ripartire lascia nella "
                   "tenda una lettera per re Haakon VII e un biglietto per Scott: se i norvegesi non "
@@ -63,7 +63,7 @@ EPISODI = {
         richiamo="27 dicembre 1922 · 104 anni fa",
         titolo="Il primo oggetto uscì dalla tomba di Tutankhamon.",
         sotto="Dopo più di 3.200 anni al buio.",
-        foto="16_anticamera_burton.jpg", credito="Foto Harry Burton, 1922 · pubblico dominio",
+        foto="16_anticamera_burton.jpg", ritaglio=(0, 60, 1008, 629), credito="Foto Harry Burton, 1922 · pubblico dominio",
         s2_titolo="Valle dei Re, l'anticamera", s2_sotto="Il diario di Howard Carter",
         s2_testo=("Il 27 dicembre 1922 Carter annota: «Primo oggetto (scatola 21) rimosso dalla tomba». "
                   "È una cassetta di legno dipinta: il giovane re, sul carro, travolge i nemici. "
@@ -97,7 +97,7 @@ EPISODI = {
         richiamo="17 gennaio 1912 · 115 anni fa",
         titolo="Scott arrivò al Polo Sud. Qualcuno era già passato.",
         sotto="Una bandiera nera lo aspettava.",
-        foto="18_scott_polo_bowers.jpg", credito="Foto Henry Bowers, 18 gennaio 1912 · pubblico dominio",
+        foto="18_scott_polo_bowers.jpg", ritaglio=(0, 215, 2526, 1642), credito="Foto Henry Bowers, 18 gennaio 1912 · pubblico dominio",
         s2_titolo="Polo Sud, 17 gennaio 1912", s2_sotto="Il diario di Scott",
         s2_testo=("Il giorno prima, sul plateau, una macchia nera: «una bandiera nera legata a un "
                   "pattino di slitta… le tracce di cani, molti cani. I norvegesi ci hanno preceduti». "
