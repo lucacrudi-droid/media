@@ -1,5 +1,5 @@
 """Post 019 · Evento «Il prezzo di una scelta» (dom 13/12/2026, 17:30, Acquario Studios) nel programma
-dell'apertura della nuova Biblioteca Centrale di Torino (VALE, 11–13/12/2026) · stile v2, carosello 4 slide (30/11/2026).
+dell'apertura della nuova Biblioteca Centrale di Torino (VALE, 11–13/12/2026) · stile v2, carosello 4 slide (30/11/2026). Ordine: 1 locandina, 2 copertina, 3 biblioteca, 4 come partecipare.
 Uso: python3 build_evento13_v2.py <cartella foto> <cartella output>
 Foto: locandina_vale.jpg (locandina ufficiale VALE, inviata da Luca il 30/11 con permesso di condividerla taggando
 @valepoloculturale); nervi_1950.jpg e esterno_2021.jpg (Wikimedia Commons, CC BY-SA 4.0). Senza foto Commons la
@@ -27,7 +27,7 @@ s = []
 # 1 · copertina
 if nervi is not None:
     s.append(v.photo_cover(nervi, R, N, "Torino · domenica 13 dicembre · ore 17:30",
-        "Il detective\nsei tu.", "Un ragazzo scomparso. Un fascicolo da riaprire.", C_NERVI, f"1/{TOT}"))
+        "Il detective\nsei tu.", "Un ragazzo scomparso. Un fascicolo da riaprire.", C_NERVI, f"2/{TOT}"))
 else:  # copertina tipografica con una fascia della volta di Nervi presa dalla locandina (parte senza testi)
     img = Image.new("RGB", (v.W, v.H), v.PAPER)
     w, h = loc.size
@@ -58,7 +58,7 @@ else:  # copertina tipografica con una fascia della volta di Nervi presa dalla l
     d.rectangle([v.M, y, v.M + 120, y + 6], fill=v.GOLD)
     d.text((v.M, y + 30), "«Il prezzo di una scelta» · gioco d’indagine dal vivo", font=v.font("EBGaramond.ttf", 36), fill=v.INK)
     d.text((v.M, y + 78), "per l’apertura della nuova Biblioteca Centrale", font=v.font("EBGaramond.ttf", 36), fill=v.INK)
-    v.footer(d, f"1/{TOT}")
+    v.footer(d, f"2/{TOT}")
     s.append(img)
 
 # 2 · locandina ufficiale su carta
@@ -74,8 +74,8 @@ img.paste(loc.resize((pw, ph), Image.LANCZOS), (x0, y0))
 cap = "Locandina ufficiale · VALE Polo Culturale Valentino · @valepoloculturale"
 f = v.B_LIGHT(20)
 d.text(((v.W - d.textlength(cap, font=f)) // 2, y0 + ph + 22), cap, font=f, fill=(110, 106, 98))
-v.footer(d, f"2/{TOT}")
-s.append(img)
+v.footer(d, f"1/{TOT}")
+s.insert(0, img)  # la locandina è la prima slide (richiesta di Luca, 30/11)
 
 # 3 · la biblioteca
 body3 = ("L’11 dicembre apre la nuova Biblioteca Centrale di Torino, nel Palazzo Nervi di Torino Esposizioni. "

@@ -1,6 +1,6 @@
 POST 019 · EVENTO «Il prezzo di una scelta» · Biblioteca Centrale di Torino, apertura 11–13/12/2026
 Formato: carosello 4 slide (019_evento13_1…4.png), 1080×1350, stile v2. Senza musica sul carosello.
-Pubblicazione proposta: mar 1/12/2026 (vedi calendario). Tag: @valepoloculturale (in didascalia e sulla slide 2, la locandina).
+Pubblicazione: GIO 3/12/2026 ore 18:30 (deciso da Luca il 30/11), Metricool, pubblicazione automatica. Ordine slide (Luca, 30/11): 1 locandina, 2 copertina, 3 biblioteca, 4 come partecipare. Tag: @valepoloculturale (in didascalia e sulla slide 1, la locandina).
 Via libera di Luca: 30/11/2026 ore 12:15 circa («comunicazione ufficiale… locandina ufficiale che potete spammare, taggando sempre @valepoloculturale»).
 
 --- DIDASCALIA ---
@@ -26,8 +26,8 @@ Programma completo: valetorino.it
 #LaLineaBianca #Torino #SanSalvario #BibliotecaCentrale #GiocoInvestigativo
 
 --- TESTO ALTERNATIVO (una riga per slide) ---
-1. Copertina: in alto la volta di Palazzo Nervi. Titolo: Il detective sei tu. In rosso: Un ragazzo scomparso. Un fascicolo da riaprire. Domenica 13 dicembre, ore 17:30.
-2. Locandina ufficiale di VALE Polo Culturale Valentino per «Il prezzo di una scelta», gioco d'indagine dal vivo con Luca Crudi, Acquario Studios, via Ormea 2e, Torino.
+1. Locandina ufficiale di VALE Polo Culturale Valentino per «Il prezzo di una scelta», gioco d'indagine dal vivo con Luca Crudi, 13 dicembre 2026 ore 17:30, Acquario Studios, via Ormea 2e, Torino.
+2. Copertina: in alto la volta di Palazzo Nervi. Titolo: Il detective sei tu. In rosso: Un ragazzo scomparso. Un fascicolo da riaprire.
 3. Testo: l'11 dicembre apre la nuova Biblioteca Centrale di Torino; tre giorni di festa fino al 13 tra il Valentino e San Salvario.
 4. Come partecipare: domenica 13 dicembre ore 17:30, Acquario Studios, via Ormea 2e; prenotazioni su lucacrudi.com e WhatsApp 339 586 5887.
 
@@ -38,9 +38,9 @@ Programma completo: valetorino.it
 – Locandina ufficiale VALE, inviata da Luca il 30/11/2026
 
 --- IMMAGINI ---
-– Slide 1: fascia della volta di Palazzo Nervi ritagliata dalla locandina ufficiale VALE (credito sulla slide).
-– Slide 2: locandina ufficiale VALE, condivisa con il permesso indicato da Luca, con tag @valepoloculturale.
-– Foto Wikimedia Commons previste (non scaricate: upload.wikimedia.org ha risposto 429 il 30/11): «Torino, Palazzo Esposizioni, interno del nuovo padiglione» (1950, Biblioteca civica centrale di Torino, CC BY-SA 4.0); «Torino Esposizioni 2» (Mastrocom, 2021, CC BY-SA 4.0). Lo script le usa da solo se presenti in foto/.
+– Slide 2: fascia della volta di Palazzo Nervi ritagliata dalla locandina ufficiale VALE (credito sulla slide).
+– Slide 1: locandina ufficiale VALE, condivisa con il permesso indicato da Luca, con tag @valepoloculturale.
+– Nessuna foto libera del polo rinnovato su Wikimedia Commons (verificato il 30/11); esistono solo foto storiche 1947–1950, non scaricate per errore 429. Luca preferisce pubblicare senza foto aggiuntive o con foto sue. Foto storiche previste: «Torino, Palazzo Esposizioni, interno del nuovo padiglione» (1950, Biblioteca civica centrale di Torino, CC BY-SA 4.0); «Torino Esposizioni 2» (Mastrocom, 2021, CC BY-SA 4.0). Lo script le usa da solo se presenti in foto/.
 
 --- MUSICA ---
 Nessuna sul carosello (regola del 26/11). Se si ricava un Trial Reel dalle slide, musica scelta da Metricool secondo il metodo del 27/11.
