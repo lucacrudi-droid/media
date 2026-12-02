@@ -41,16 +41,23 @@ for riga in ["«Il prezzo di una scelta» è stato scelto dalle istituzioni",
              "per la festa di apertura della nuova Biblioteca Centrale",
              "di Torino. Con la promozione degli enti pubblici",
              "ci aspettiamo un’affluenza molto più ampia del previsto.", "",
-             "I posti ai tavoli investigativi sono quasi esauriti:",
+             "I posti ai tavoli investigativi sono praticamente esauriti:",
              "si potrà seguire l’indagine anche come osservatori.", "",
              "Domenica 13 dicembre, ore 17:30",
              "Acquario Studios · via Ormea 2e, Torino"]:
-    if riga: d.text((M, y), riga, font=corpo, fill=v.INK)
-    y += 41
+    if riga:
+        d.text((M, y), riga, font=corpo, fill=v.INK); y += 41
+    else:
+        y += 12
 y += 10
 d.rectangle((M, y, W - M, y + 96), fill=v.INK)
 v.tracked(d, M + 32, y + 18, "PRENOTA SU", v.H_SEMI(26), v.GOLD, 4)
 d.text((M + 32, y + 50), "lucacrudi.com", font=v.B_MED(32), fill=v.PAPER)
+yg = y + 96 + 12
+gf = v.font("EBGaramond-Italic.ttf", 26)
+for riga in ["Programma a cura di Fondazione per la Cultura Torino e Biblioteche Civiche Torinesi.",
+             "VALE è un progetto della Città di Torino."]:
+    d.text((M, yg), riga, font=gf, fill=(90, 86, 80)); yg += 31
 v.tracked(d, M, H - 92, "LUCA CRUDI", v.H_SEMI(26), v.INK, 7)
 tag = "@valepoloculturale"
 d.text((W - M - d.textlength(tag, font=v.B_MED(24)), H - 94), tag, font=v.B_MED(24), fill=v.GOLD)
