@@ -48,7 +48,7 @@ for riga in ["Ai tavoli investigativi resta un solo posto.",
 y += 16
 d.rectangle((M, y, W - M, y + 116), fill=v.INK)
 v.tracked(d, M + 32, y + 20, "ULTIMO POSTO O POSTO DA OSSERVATORE", v.H_SEMI(28), v.GOLD, 4)
-d.text((M + 32, y + 60), "lucacrudi.com  ·  WhatsApp 339 586 5887", font=v.B_MED(32), fill=v.PAPER)
+d.text((M + 32, y + 60), "Prenota su lucacrudi.com", font=v.B_MED(32), fill=v.PAPER)
 yg = y + 116 + 26
 gf = v.font("EBGaramond-Italic.ttf", 30)
 for riga in ["Grazie a VALE Polo Culturale Valentino, alla Fondazione per la Cultura Torino e alle istituzioni",
