@@ -33,7 +33,7 @@ d.text((M, y - 18), "1", font=v.H_BOLD(260), fill=v.RED)
 x2 = M + d.textlength("1", font=v.H_BOLD(260)) + 36
 d.text((x2, y + 34), "POSTO", font=v.H_BOLD(100), fill=v.INK)
 d.text((x2, y + 132), "ANCORA LIBERO.", font=v.H_BOLD(100), fill=v.INK)
-y += 268
+y += 258
 fr = v.font("EBGaramond-Italic.ttf", 44)
 d.text((M, y), "Poi l’indagine si potrà solo osservare.", font=fr, fill=v.RED); y += 76
 d.rectangle((M, y, M + 80, y + 4), fill=v.GOLD); y += 34
@@ -44,18 +44,20 @@ for riga in ["Ai tavoli investigativi resta un solo posto.",
              "Domenica 13 dicembre, ore 17:30",
              "Acquario Studios · via Ormea 2e, Torino"]:
     if riga: d.text((M, y), riga, font=corpo, fill=v.INK)
-    y += 50
+    y += 45
 y += 16
 d.rectangle((M, y, W - M, y + 116), fill=v.INK)
 v.tracked(d, M + 32, y + 20, "ULTIMO POSTO O POSTO DA OSSERVATORE", v.H_SEMI(28), v.GOLD, 4)
 d.text((M + 32, y + 60), "lucacrudi.com  ·  WhatsApp 339 586 5887", font=v.B_MED(32), fill=v.PAPER)
-yg = y + 116 + 34
+yg = y + 116 + 26
 gf = v.font("EBGaramond-Italic.ttf", 30)
-for riga in ["Grazie a VALE Polo Culturale Valentino e alla Fondazione per la Cultura Torino",
-             "per averci voluto nella festa di San Salvario e nell’inaugurazione della nuova Biblioteca Centrale."]:
+for riga in ["Grazie a VALE Polo Culturale Valentino, alla Fondazione per la Cultura Torino e alle istituzioni",
+             "che hanno voluto l’evento nella festa di San Salvario e nell’inaugurazione della nuova",
+             "Biblioteca Centrale, dandogli una risonanza oltre la città metropolitana di Torino."]:
     while d.textlength(riga, font=gf) > W - 2 * M: gf = v.font("EBGaramond-Italic.ttf", gf.size - 1)
-for riga in ["Grazie a VALE Polo Culturale Valentino e alla Fondazione per la Cultura Torino",
-             "per averci voluto nella festa di San Salvario e nell’inaugurazione della nuova Biblioteca Centrale."]:
+for riga in ["Grazie a VALE Polo Culturale Valentino, alla Fondazione per la Cultura Torino e alle istituzioni",
+             "che hanno voluto l’evento nella festa di San Salvario e nell’inaugurazione della nuova",
+             "Biblioteca Centrale, dandogli una risonanza oltre la città metropolitana di Torino."]:
     d.text((M, yg), riga, font=gf, fill=(90, 86, 80)); yg += gf.size + 10
 v.tracked(d, M, H - 92, "LUCA CRUDI", v.H_SEMI(26), v.INK, 7)
 tag = "@valepoloculturale"
