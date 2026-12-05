@@ -45,25 +45,25 @@ s.append(fonti(v.photo_cover(bing, R, N, "Machu Picchu · 1912 / 2026",
     "Non viaggi per vedere. Viaggi per non perderti.", "E intanto ti perdi il viaggio.", C_BING, f"1/{TOT}")
     if bing is not None else v.text_slide(R, N, "Il viaggio obbligatorio", "Machu Picchu · 1912 / 2026",
     "E intanto ti perdi il viaggio.", f"1/{TOT}"), S_ALL))
-s.append(fonti(pts(f12, frac(f12, 0.0, 0.05, 1.0, 0.75), "5.600 al giorno", "Carmela · la giornalista · i fatti",
+s.append(fonti(pts(f12, frac(f12, 0.0, 0.12, 1.0, 0.80), "5.600 al giorno", "Carmela · la giornalista · i fatti",
     "Il Perù fa entrare nella cittadella inca fino a 4.500 persone al giorno, 5.600 in alta stagione. "
     "Nel 2026 il Comitato del Patrimonio mondiale UNESCO ha espresso di nuovo la sua preoccupazione: "
     "gli ingressi superano ancora la capacità approvata dallo studio del 2015.",
     f"2/{TOT}", credit=C_F12), S_MC + " · " + S_UN))
-s.append(fonti(pts(f14, frac(f14, 0.0, 0.10, 1.0, 0.80), "259", "Carmela · la giornalista · i fatti",
+s.append(fonti(pts(f14, frac(f14, 0.12, 0.28, 0.92, 0.75), "259", "Carmela · la giornalista · i fatti",
     "Dall’ottobre 2011 al novembre 2017 sono morte 259 persone, in 137 incidenti, mentre si scattavano un selfie. "
     "Età media: 22,9 anni. Le cause più frequenti: annegamento, mezzi di trasporto, cadute. "
     "Gli autori chiedono «zone senza selfie» nei luoghi turistici.",
     f"3/{TOT}", credit=C_F14), S_BA))
-s.append(fonti(pts(f12, frac(f12, 0.35, 0.30, 1.0, 0.80), "Teng", "il finanziatore",
-    "«Ultimi posti». «Solo oggi». «Ci sono già stati tutti». Non si vende un viaggio: si vende la paura di restare fuori. "
+s.append(fonti(pts(f12, frac(f12, 0.02, 0.45, 0.82, 0.85), "Teng", "il finanziatore",
+    "“Ultimi posti”. “Solo oggi”. “Ci sono già stati tutti”. Non si vende un viaggio: si vende la paura di restare fuori. "
     "E quella paura non ha un numero chiuso.",
     f"4/{TOT}", quote=True, credit=C_F12), S_MC))
-s.append(fonti(pts(bing, frac(bing, 0.0, 0.15, 0.75, 0.85), "George", "quello che fa domande",
+s.append(fonti(pts(bing, frac(bing, 0.10, 0.35, 0.90, 0.88), "George", "quello che fa domande",
     "Nel 1912 Hiram Bingham fotografò la città vuota. Oggi migliaia di persone al giorno scattano quasi la stessa foto. "
     "Andiamo a vedere un posto, o a dimostrare di esserci stati? E chi lo decide, che cosa vale la pena vedere?",
     f"5/{TOT}", quote=True, credit=C_BING), S_UN))
-s.append(fonti(pts(f14, frac(f14, 0.15, 0.25, 0.95, 0.85), "Diana", "la più responsabile",
+s.append(fonti(pts(f14, frac(f14, 0.28, 0.34, 0.72, 0.58), "Diana", "la più responsabile",
     "Restiamo sui fatti. Uno studio del 2020, in laboratorio e sul campo, mostra che sapere di un’esperienza migliore altrove "
     "riduce la voglia di ripetere quella che stai vivendo, e può fartela valutare di meno. "
     "La paura di perderti qualcosa ti fa perdere proprio quello.",
