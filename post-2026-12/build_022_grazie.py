@@ -90,8 +90,9 @@ def grid_slide(page):
     d.text((M, y), "COMPLIMENTI AI TAVOLI", font=v.H_BOLD(64), fill=v.INK); y += 74
     v.tracked(d, M, y, "CONOSCENZA · POTERE · INTUIZIONE", v.B_MED(22), v.GOLD, 5); y += 52
     bf = v.font("EBGaramond.ttf", 40)
-    body = ("Gli indizi erano gli stessi, le scelte no. Complimenti a tutti i tavoli e in particolare "
-            "al tavolo Conoscenza, che anche contro le avversità ha dimostrato la sua tesi in modo ineccepibile.")
+    body = ("Ogni tavolo ha ricevuto indizi diversi: come ogni giorno, la realtà arriva a pezzi, "
+            "costruita su misura per chi la riceve. Complimenti a tutti, e in particolare al tavolo Conoscenza, "
+            "che anche contro le avversità ha dimostrato la sua tesi in modo ineccepibile.")
     for line in v.wrap(d, body, bf, W - 2 * M):
         d.text((M, y), line, font=bf, fill=v.INK); y += 56
     v.tracked(d, M, H - 92, "LUCA CRUDI", v.H_SEMI(26), v.INK, 7)
