@@ -60,46 +60,52 @@ CRED = "Foto Luca Crudi"
 # 1 · copertina: la sala durante l'indagine (fascia centrale della foto verticale)
 tav = foto("22_tavoli_in_gioco.jpg")             # 1932×2576
 cover_src = tav.crop((0, 380, 1932, 2576))        # tavoli e giocatori a tutta pagina
-img = full_bleed(cover_src, "Torino · ieri sera · Acquario Studios",
+img = full_bleed(cover_src, "Torino · 13 dicembre 2026 · Acquario Studios",
                  "Il caso è stato riaperto.", "Grazie a tutti voi.", "1/4", CRED, 104)
 img.save(os.path.join(OUT, "022_grazie_1.png"), optimize=True)
 
 def grid_slide(page):
-    """Griglia dei tre tavoli (Conoscenza grande a sinistra, Potere e Intuizione a destra) e testo sotto."""
+    """Slide dei tre tavoli (richiesta di Luca 14/12): per ogni tavolo la foto del segnaposto e il suo merito,
+    poi i complimenti a tutti i tavoli che hanno dimostrato la tesi con le prove corrette."""
     W, H, M = v.W, v.H, v.M
     img = Image.new("RGB", (W, H), v.PAPER)
-    ph, g = 760, 6
-    con = foto("22_tavolo_conoscenza.jpg").crop((330, 380, 1290, 1900))     # 1512×2016
-    pot = foto("22_tavolo_potere.jpg").crop((330, 420, 2160, 1700))         # 2576×1932
-    intu = foto("22_tavolo_intuizione.jpg").crop((120, 300, 2400, 1900))    # 2576×1932
-    lw = (W - g) // 2; rh = (ph - g) // 2
-    img.paste(grade_vivo(con, (lw, ph)), (0, 0))
-    img.paste(grade_vivo(pot, (W - lw - g, rh)), (lw + g, 0))
-    img.paste(grade_vivo(intu, (W - lw - g, ph - rh - g)), (lw + g, rh + g))
-    top = Image.new("L", (W, 150), 0); td = ImageDraw.Draw(top)
-    for y in range(150): td.line([(0, y), (W, y)], fill=int(200 * (1 - y / 150) ** 0.7))
-    img.paste(Image.new("RGB", (W, 150), v.INK), (0, 0), top)
     d = ImageDraw.Draw(img)
-    v.tracked(d, M, 52, RUB.upper(), v.B_MED(22), v.PAPER, 5)
-    v.tracked(d, W - M - v.tw(d, NUM, v.B_MED(22), 5), 52, NUM, v.B_MED(22), v.PAPER, 5)
-    cf = v.B_LIGHT(16); cw = d.textlength(CRED, font=cf); cy = ph - 34
-    d.rectangle((W - M - cw - 10, cy - 5, W - M + 10, cy + 22), fill=v.INK)
-    d.text((W - M - cw, cy), CRED, font=cf, fill=(235, 232, 225))
-    d.rectangle([0, ph, W, ph + 6], fill=v.RED)
-    y = ph + 44
-    d.text((M, y), "COMPLIMENTI AI TAVOLI", font=v.H_BOLD(64), fill=v.INK); y += 74
-    v.tracked(d, M, y, "CONOSCENZA · POTERE · INTUIZIONE", v.B_MED(22), v.GOLD, 5); y += 52
-    bf = v.font("EBGaramond.ttf", 40)
-    body = ("Ogni tavolo ha ricevuto indizi diversi: come ogni giorno, la realtà arriva a pezzi, "
-            "costruita su misura per chi la riceve. Complimenti a tutti, e in particolare al tavolo Conoscenza, "
-            "che anche contro le avversità ha dimostrato la sua tesi in modo ineccepibile.")
-    for line in v.wrap(d, body, bf, W - 2 * M):
-        d.text((M, y), line, font=bf, fill=v.INK); y += 56
-    v.tracked(d, M, H - 92, "LUCA CRUDI", v.H_SEMI(26), v.INK, 7)
-    d.text((W - M - d.textlength(page, font=v.B_REG(22)), H - 90), page, font=v.B_REG(22), fill=v.GOLD)
+    v.header(d, RUB, NUM)
+    d.rectangle([M, 112, W - M, 113], fill=v.GOLD)
+    d.text((M, 138), "COMPLIMENTI AI TAVOLI", font=v.H_BOLD(66), fill=v.INK)
+    v.tracked(d, M, 216, "OGNI TAVOLO HA RICEVUTO INDIZI DIVERSI", v.B_MED(21), v.GOLD, 4)
+    tavoli = [
+        ("22_tavolo_conoscenza.jpg", (300, 820, 1300, 1470), "Conoscenza",
+         "Ha ragionato come chi studia: ha messo in fila i fatti e, anche contro le avversità, ha difeso la sua tesi documento per documento."),
+        ("22_tavolo_potere.jpg", (500, 700, 2000, 1675), "Potere",
+         "Ha ragionato come chi decide: ha pesato interessi e conseguenze, e ha guardato a chi conveniva ogni versione."),
+        ("22_tavolo_intuizione.jpg", (100, 250, 1300, 1030), "Intuizione",
+         "Ha ragionato come chi intuisce: ha colto i segnali tra le righe e li ha trasformati in prove."),
+    ]
+    tw_, th_ = 390, 236
+    y = 262
+    tx = M + tw_ + 32; maxw = W - M - tx
+    mf = v.font("EBGaramond.ttf", 31)
+    for nome_file, crop, nome, merito in tavoli:
+        ph = grade_vivo(foto(nome_file).crop(crop), (tw_, th_))
+        img.paste(ph, (M, y))
+        d.rectangle([M, y + th_ - 5, M + tw_, y + th_], fill=v.RED)
+        d.text((tx, y - 4), ("Tavolo " + nome).upper(), font=v.H_BOLD(42), fill=v.INK)
+        yy = y + 50
+        for line in v.wrap(d, merito, mf, maxw):
+            d.text((tx, yy), line, font=mf, fill=v.INK); yy += 40
+        y += th_ + 22
+    cf = v.B_LIGHT(16)
+    d.text((M, y - 18), CRED, font=cf, fill=(120, 116, 108))
+    y += 14
+    d.rectangle([M, y, M + 120, y + 6], fill=v.RED); y += 24
+    cl = "I miei complimenti a tutti i tavoli che sono stati in grado di dimostrare la tesi con le prove corrette."
+    for line in v.wrap(d, cl, v.font("EBGaramond-Italic.ttf", 36), W - 2 * M):
+        d.text((M, y), line, font=v.font("EBGaramond-Italic.ttf", 36), fill=v.RED); y += 46
+    v.footer(d, page)
     return img
 
-# 2 · complimenti ai tavoli (foto dei tre tavoli inviate da Luca il 14/12)
+# 2 · complimenti ai tavoli: i tre segnaposto e i meriti di ciascun tavolo
 grid_slide("2/4").save(os.path.join(OUT, "022_grazie_2.png"), optimize=True)
 
 # 3 · grazie a chi ci ha ospitato: dettaglio della sala durante il gioco
