@@ -139,11 +139,12 @@ def slide_tre_tavoli(page):
     v.tracked(d, M + d.textlength("GRAZIE", font=v.H_BOLD(84)) + 26, y + 46, "A CHI HA RESO POSSIBILE LA SERATA",
               v.B_MED(21), v.GOLD, 4)
     y += 104
-    righe = [   # 14/12 ore 15:55: Acquario per primo, accorpato con Giulia Vola e VALE (richiesta di Luca)
-        ("Acquario Studios, Giulia Vola e VALE – Polo Culturale Valentino",
-         "per l'accoglienza, per averci voluti nella festa di apertura della nuova Biblioteca Centrale "
-         "e per aver reso possibile la serata"),
-        ("Tutti i partecipanti", "ai tavoli, da osservatori, in lista d'attesa"),
+    righe = [   # 14/12 ore 16:15: testi rivisti da Luca (ospitalità e fiducia; partecipanti attivi)
+        ("Acquario Studios, Giulia Vola e VALE – Polo Culturale",
+         "per l'ospitalità e la fiducia: ci avete aperto le porte e ci avete voluti "
+         "nella festa di apertura della nuova Biblioteca Centrale"),
+        ("Tutti i partecipanti", "per essere venuti, per aver partecipato attivamente e per aver indagato a fondo, "
+         "ai tavoli e da osservatori"),
         ("Mia moglie", "che mi ha sostenuto in tutto e per tutto: ha collaborato alla realizzazione "
          "del gioco e durante la serata mi ha fatto da spalla nella conduzione"),
     ]
@@ -157,13 +158,7 @@ def slide_tre_tavoli(page):
         for line in v.wrap(d, perche, rf, maxw):
             d.text((tx, y), line, font=rf, fill=(60, 64, 66)); y += 37
         y += 36
-    # piccola foto di Luca (richiesta 14/12), in cornice sul filo rosso, a destra del titolo
-    pw, phh = 168, 214
-    ritratto = grade_vivo(foto("22_luca_crudi.jpg").crop((734, 300, 1766, 1615)), (pw, phh))
-    px, py = W - M - pw, ph - 90
-    d.rectangle([px - 6, py - 6, px + pw + 6, py + phh + 6], fill=v.PAPER)
-    img.paste(ritratto, (px, py))
-    d.rectangle([px, py + phh - 5, px + pw, py + phh], fill=v.RED)
+    # 14/12 ore 16:15: piccola foto di Luca tolta su richiesta di Luca
     # annuncio del sito
     by = y + 24; bh = 116
     d.rectangle([M, by, W - M, by + bh], fill=v.INK)
