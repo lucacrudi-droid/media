@@ -20,33 +20,48 @@ v.grade = grade_vivo
 v.vignette = lambda img, strength=0: img   # niente vignettatura: luci come negli scatti originali
 RED_VIVO = (226, 62, 72)
 
+RED_CHIARO = (242, 98, 106)     # rosso più luminoso per testi su foto (14/12: più visibilità)
+GOLD_CHIARO = (224, 192, 130)   # oro più luminoso per testi su foto
+
+def con_ombra(img, disegna, raggio=7, forza=0.85):
+    """Disegna i testi su un livello trasparente e mette sotto un'ombra sfumata scura: testi leggibili su foto."""
+    W, H = img.size
+    liv = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    disegna(ImageDraw.Draw(liv))
+    alfa = liv.split()[3].filter(ImageFilter.GaussianBlur(raggio)).point(lambda x: min(255, int(x * forza * 1.6)))
+    img.paste(Image.new("RGB", (W, H), (8, 10, 12)), (0, 0), alfa)
+    img.paste(liv, (0, 0), liv)
+    return img
+
 def full_bleed(photo, kicker, title, red, page, credit, title_size=96):
     W, H, M = v.W, v.H, v.M
     img = grade_vivo(photo, (W, H))
     shade = Image.new("L", (W, H), 0); sd = ImageDraw.Draw(shade)
     for y in range(H):
-        a = int(190 * (1 - y / 170) ** 0.7) if y < 170 else 0
-        if y > H - 760: a = max(a, int(248 * min(1, (y - (H - 760)) / 400) ** 0.8))
+        a = int(225 * (1 - y / 230) ** 0.8) if y < 230 else 0
+        if y > H - 820: a = max(a, int(252 * min(1, (y - (H - 820)) / 360) ** 0.75))
         sd.line([(0, y), (W, y)], fill=a)
     img.paste(Image.new("RGB", (W, H), v.INK), (0, 0), shade)
-    d = ImageDraw.Draw(img)
-    v.tracked(d, M, 52, RUB.upper(), v.B_MED(22), v.PAPER, 5)
-    v.tracked(d, W - M - v.tw(d, NUM, v.B_MED(22), 5), 52, NUM, v.B_MED(22), v.PAPER, 5)
     tf = v.H_BOLD(title_size)
-    lines = v.wrap(d, title.upper(), tf, W - 2 * M)
-    y = H - 175 - 70 - len(lines) * title_size
-    cf = v.B_LIGHT(16); cw = d.textlength(credit, font=cf)
-    d.rectangle((W - M - cw - 10, y - 150, W - M + 10, y - 123), fill=v.INK)
-    d.text((W - M - cw, y - 145), credit, font=cf, fill=(235, 232, 225))
-    d.rectangle([M, y - 70, M + 140, y - 62], fill=RED_VIVO)
-    if kicker:
-        v.tracked(d, M, y - 42, kicker.upper(), v.B_MED(24), v.GOLD, 5)
-    for line in lines:
-        d.text((M, y), line, font=tf, fill=v.PAPER); y += title_size
-    d.text((M, y + 10), red, font=v.font("EBGaramond-Italic.ttf", 50), fill=RED_VIVO)
-    v.tracked(d, M, H - 92, "LUCA CRUDI", v.H_SEMI(26), v.PAPER, 7)
-    d.text((W - M - d.textlength(page, font=v.B_REG(22)), H - 90), page, font=v.B_REG(22), fill=v.GOLD)
-    return img
+    d0 = ImageDraw.Draw(img)
+    lines = v.wrap(d0, title.upper(), tf, W - 2 * M)
+    y0 = H - 175 - 70 - len(lines) * title_size
+    cf = v.B_REG(18); cw = d0.textlength(credit, font=cf)
+    d0.rectangle((W - M - cw - 12, y0 - 154, W - M + 12, y0 - 122), fill=v.INK)
+    d0.text((W - M - cw, y0 - 150), credit, font=cf, fill=(240, 238, 232))
+    def testi(d):
+        v.tracked(d, M, 50, RUB.upper(), v.B_MED(25), v.PAPER, 5)
+        v.tracked(d, W - M - v.tw(d, NUM, v.B_MED(25), 5), 50, NUM, v.B_MED(25), v.PAPER, 5)
+        y = y0
+        d.rectangle([M, y - 74, M + 140, y - 64], fill=RED_CHIARO)
+        if kicker:
+            v.tracked(d, M, y - 46, kicker.upper(), v.B_MED(27), GOLD_CHIARO, 4)
+        for line in lines:
+            d.text((M, y), line, font=tf, fill=(255, 253, 248)); y += title_size
+        d.text((M, y + 10), red, font=v.font("EBGaramond-Italic.ttf", 54), fill=RED_CHIARO)
+        v.tracked(d, M, H - 94, "LUCA CRUDI", v.H_SEMI(28), (255, 253, 248), 7)
+        d.text((W - M - d.textlength(page, font=v.B_MED(24)), H - 92), page, font=v.B_MED(24), fill=GOLD_CHIARO)
+    return con_ombra(img, testi)
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else QUI
 os.makedirs(OUT, exist_ok=True)
@@ -124,15 +139,17 @@ def slide_tre_tavoli(page):
         w = cw_ if i < 2 else W - x
         img.paste(grade_vivo(foto(f).crop(crop), (w, ph)), (x, 0))
         x += w + g
-    sh = Image.new("L", (W, 150), 0); sd = ImageDraw.Draw(sh)
-    for y in range(150): sd.line([(0, y), (W, y)], fill=int(200 * (1 - y / 150) ** 0.7))
-    img.paste(Image.new("RGB", (W, 150), v.INK), (0, 0), sh)
+    sh = Image.new("L", (W, 210), 0); sd = ImageDraw.Draw(sh)
+    for y in range(210): sd.line([(0, y), (W, y)], fill=int(225 * (1 - y / 210) ** 0.8))
+    img.paste(Image.new("RGB", (W, 210), v.INK), (0, 0), sh)
+    def testa(dd):
+        v.tracked(dd, M, 50, RUB.upper(), v.B_MED(25), v.PAPER, 5)
+        v.tracked(dd, W - M - v.tw(dd, NUM, v.B_MED(25), 5), 50, NUM, v.B_MED(25), v.PAPER, 5)
+    con_ombra(img, testa)
     d = ImageDraw.Draw(img)
-    v.tracked(d, M, 52, RUB.upper(), v.B_MED(22), v.PAPER, 5)
-    v.tracked(d, W - M - v.tw(d, NUM, v.B_MED(22), 5), 52, NUM, v.B_MED(22), v.PAPER, 5)
-    cf = v.B_LIGHT(16); cw = d.textlength(CRED, font=cf); cy = ph - 34
-    d.rectangle((W - M - cw - 10, cy - 5, W - M + 10, cy + 22), fill=v.INK)
-    d.text((W - M - cw, cy), CRED, font=cf, fill=(235, 232, 225))
+    cf = v.B_REG(18); cw = d.textlength(CRED, font=cf); cy = ph - 38
+    d.rectangle((W - M - cw - 12, cy - 4, W - M + 12, cy + 28), fill=v.INK)
+    d.text((W - M - cw, cy), CRED, font=cf, fill=(240, 238, 232))
     d.rectangle([0, ph, W, ph + 6], fill=v.RED)
     y = ph + 34
     d.text((M, y), "GRAZIE", font=v.H_BOLD(84), fill=v.INK)
