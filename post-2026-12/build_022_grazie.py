@@ -1,5 +1,5 @@
 """022 · Ringraziamento dopo l'evento «Il prezzo di una scelta» (dom 13/12/2026, Acquario Studios, Torino).
-Carosello 3 slide (rivisto 14/12: tolta la foto della sala, testo ridistribuito; slide finale a foto intera) 1080×1350, stile v2, foto di Luca Crudi (inviate da lui il 14/12/2026).
+Carosello 4 slide (rivisto 14/12: tolta la foto della sala vuota; griglia dei tre tavoli; motto finale «Ogni scelta ha un prezzo.») 1080×1350, stile v2, foto di Luca Crudi (inviate da lui il 14/12/2026).
 1 copertina: i tavoli in gioco · 2 complimenti ai tavoli (tavolo Intuizione) · 3 grazie ad Acquario, Giulia Vola e VALE (sala allestita) · 4 grazie ai partecipanti (Luca)
 Uso: python3 build_022_grazie.py <cartella output>
 """
@@ -26,7 +26,7 @@ def full_bleed(photo, kicker, title, red, page, credit, title_size=96):
     shade = Image.new("L", (W, H), 0); sd = ImageDraw.Draw(shade)
     for y in range(H):
         a = int(190 * (1 - y / 170) ** 0.7) if y < 170 else 0
-        if y > H - 760: a = max(a, int(248 * min(1, (y - (H - 760)) / 470) ** 1.1))
+        if y > H - 760: a = max(a, int(248 * min(1, (y - (H - 760)) / 400) ** 0.8))
         sd.line([(0, y), (W, y)], fill=a)
     img.paste(Image.new("RGB", (W, H), v.INK), (0, 0), shade)
     d = ImageDraw.Draw(img)
@@ -61,23 +61,58 @@ CRED = "Foto Luca Crudi"
 tav = foto("22_tavoli_in_gioco.jpg")             # 1932×2576
 cover_src = tav.crop((0, 380, 1932, 2576))        # tavoli e giocatori a tutta pagina
 img = full_bleed(cover_src, "Torino · ieri sera · Acquario Studios",
-                 "Il caso è stato riaperto.", "Grazie a tutti voi.", "1/3", CRED, 104)
+                 "Il caso è stato riaperto.", "Grazie a tutti voi.", "1/4", CRED, 104)
 img.save(os.path.join(OUT, "022_grazie_1.png"), optimize=True)
 
-# 2 · complimenti ai tavoli + grazie a chi ci ha ospitato (testo della ex slide 3, foto tolta su richiesta di Luca 14/12)
-intu = foto("22_tavolo_intuizione.jpg")           # 2576×1932
-img = v.photo_text_slide(intu, (150, 350, 2350, 1600), RUB, NUM,
-    "Complimenti ai tavoli", "Gli indizi erano gli stessi, le scelte no",
-    "È grazie alle vostre scelte se la giustizia ha potuto riaprire il caso.\n\n"
-    "Grazie ad Acquario Studios e a Giulia Vola per averci accolto, e a VALE – Polo Culturale Valentino, "
-    "che ci ha voluti nella festa di apertura della nuova Biblioteca Centrale.", page="2/3", credit=CRED)
+def grid_slide(page):
+    """Griglia dei tre tavoli (Conoscenza grande a sinistra, Potere e Intuizione a destra) e testo sotto."""
+    W, H, M = v.W, v.H, v.M
+    img = Image.new("RGB", (W, H), v.PAPER)
+    ph, g = 760, 6
+    con = foto("22_tavolo_conoscenza.jpg").crop((330, 380, 1290, 1900))     # 1512×2016
+    pot = foto("22_tavolo_potere.jpg").crop((330, 420, 2160, 1700))         # 2576×1932
+    intu = foto("22_tavolo_intuizione.jpg").crop((120, 300, 2400, 1900))    # 2576×1932
+    lw = (W - g) // 2; rh = (ph - g) // 2
+    img.paste(grade_vivo(con, (lw, ph)), (0, 0))
+    img.paste(grade_vivo(pot, (W - lw - g, rh)), (lw + g, 0))
+    img.paste(grade_vivo(intu, (W - lw - g, ph - rh - g)), (lw + g, rh + g))
+    top = Image.new("L", (W, 150), 0); td = ImageDraw.Draw(top)
+    for y in range(150): td.line([(0, y), (W, y)], fill=int(200 * (1 - y / 150) ** 0.7))
+    img.paste(Image.new("RGB", (W, 150), v.INK), (0, 0), top)
+    d = ImageDraw.Draw(img)
+    v.tracked(d, M, 52, RUB.upper(), v.B_MED(22), v.PAPER, 5)
+    v.tracked(d, W - M - v.tw(d, NUM, v.B_MED(22), 5), 52, NUM, v.B_MED(22), v.PAPER, 5)
+    cf = v.B_LIGHT(16); cw = d.textlength(CRED, font=cf); cy = ph - 34
+    d.rectangle((W - M - cw - 10, cy - 5, W - M + 10, cy + 22), fill=v.INK)
+    d.text((W - M - cw, cy), CRED, font=cf, fill=(235, 232, 225))
+    d.rectangle([0, ph, W, ph + 6], fill=v.RED)
+    y = ph + 44
+    d.text((M, y), "COMPLIMENTI AI TAVOLI", font=v.H_BOLD(64), fill=v.INK); y += 74
+    v.tracked(d, M, y, "CONOSCENZA · POTERE · INTUIZIONE", v.B_MED(22), v.GOLD, 5); y += 52
+    bf = v.font("EBGaramond.ttf", 40)
+    body = ("Gli indizi erano gli stessi, le scelte no. Complimenti a tutti i tavoli e in particolare "
+            "al tavolo Conoscenza, che anche contro le avversità ha dimostrato la sua tesi in modo ineccepibile.")
+    for line in v.wrap(d, body, bf, W - 2 * M):
+        d.text((M, y), line, font=bf, fill=v.INK); y += 56
+    v.tracked(d, M, H - 92, "LUCA CRUDI", v.H_SEMI(26), v.INK, 7)
+    d.text((W - M - d.textlength(page, font=v.B_REG(22)), H - 90), page, font=v.B_REG(22), fill=v.GOLD)
+    return img
+
+# 2 · complimenti ai tavoli (foto dei tre tavoli inviate da Luca il 14/12)
+grid_slide("2/4").save(os.path.join(OUT, "022_grazie_2.png"), optimize=True)
+
+# 3 · grazie a chi ci ha ospitato: dettaglio della sala durante il gioco
+img = v.photo_text_slide(tav, (230, 1000, 1700, 1660), RUB, NUM,
+    "Grazie a chi ci ha aperto le porte", "Acquario Studios · Giulia Vola · VALE",
+    "Ad Acquario Studios e a Giulia Vola per averci accolto, e a VALE – Polo Culturale Valentino, "
+    "che ci ha voluti nella festa di apertura della nuova Biblioteca Centrale.", page="3/4", credit=CRED)
 d = ImageDraw.Draw(img)
 tags = "@acquariolibri  ·  @giuliavola_vola  ·  @valepoloculturale"
 v.tracked(d, v.M, v.H - 150, tags.upper(), v.B_MED(20), v.RED, 3)
-img.save(os.path.join(OUT, "022_grazie_2.png"), optimize=True)
-
-# 3 · grazie ai partecipanti: foto intera, testo minimo
-luca = foto("22_luca_crudi.jpg")                  # 1932×2576
-img = full_bleed(luca, None, "Oltre ogni aspettativa.", "Grazie a ogni investigatore.", "3/3", CRED, 88)
 img.save(os.path.join(OUT, "022_grazie_3.png"), optimize=True)
+
+# 4 · grazie ai partecipanti: foto intera, testo minimo (motto rivisto 14/12)
+luca = foto("22_luca_crudi.jpg")                  # 1932×2576
+img = full_bleed(luca, None, "Ogni scelta ha un prezzo.", "Grazie a chi ha scelto di indagare.", "4/4", CRED, 88)
+img.save(os.path.join(OUT, "022_grazie_4.png"), optimize=True)
 print("ok")
