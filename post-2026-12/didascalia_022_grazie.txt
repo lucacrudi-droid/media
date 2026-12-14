@@ -1,6 +1,6 @@
 022 · Ringraziamento evento «Il prezzo di una scelta» — PROGRAMMATO SU METRICOOL lun 14/12/2026 18:30, pubblicazione automatica (post id 467718030 (aggiornato alle 14:42; prima 467691515, 467683605, 467663442), uuid -4861237627375301234). Modificabile fino alla pubblicazione.
 Sostituisce l'extra di tendenza Voyager 1 proposto alle 12:16 (decaduto su richiesta di Luca).
-Formato: carosello 3 slide (14/12 ore 14:30: tolta la slide dei meriti dei tavoli, da approfondire in un post successivo; il testo dei meriti resta in build_022_grazie.py, funzione grid_slide) nel feed, foto di Luca Crudi (rivisto 14/12: tolta la sala vuota; griglia dei tre tavoli Conoscenza, Potere, Intuizione; motto finale «Ogni scelta ha un prezzo.»).
+Formato: carosello 3 slide (14/12 ore 14:50: slide 2 con tutti i ringraziamenti, compresa la moglie di Luca, e l'annuncio delle foto su lucacrudi.com; 14/12 ore 14:30: tolta la slide dei meriti dei tavoli, da approfondire in un post successivo; il testo dei meriti resta in build_022_grazie.py, funzione grid_slide) nel feed, foto di Luca Crudi (rivisto 14/12: tolta la sala vuota; griglia dei tre tavoli Conoscenza, Potere, Intuizione; motto finale «Ogni scelta ha un prezzo.»).
 Tag sulle immagini: @acquariolibri (profilo di Acquario Libri / Acquario Studios), @giuliavola_vola, @valepoloculturale.
 Tag @wishmaster22 confermato da Luca il 14/12 (tavolo Conoscenza): in didascalia e come tag sulla slide 2 (foto del tavolo Conoscenza), insieme agli altri tre tag.
 
@@ -11,9 +11,16 @@ Domenica 13 dicembre 2026, ad Acquario Studios, «Il prezzo di una scelta», il 
 
 Complimenti a tutti i tavoli: ognuno ha ricevuto indizi diversi e ha costruito la sua verità. Ve lo racconteremo presto. @wishmaster22
 
-Grazie ad @acquariolibri e ad Acquario Studios per averci accolto, a @giuliavola_vola e a @valepoloculturale, che ci ha voluti nella festa di apertura della nuova Biblioteca Centrale di Torino.
+Grazie a chi ha reso possibile la serata:
+– a @valepoloculturale, che ci ha voluti nella festa di apertura della nuova Biblioteca Centrale di Torino;
+– ad Acquario Studios (@acquariolibri), che ci ha aperto le porte di via Ormea;
+– a @giuliavola_vola, per l'accoglienza;
+– a tutti i partecipanti: a chi si è seduto ai tavoli, a chi ha seguito l'indagine da osservatore, a chi ha aspettato in lista d'attesa;
+– e a mia moglie, che mi ha sostenuto in tutto e per tutto.
 
-E grazie a ogni investigatore: a chi si è seduto ai tavoli, a chi ha seguito l'indagine da osservatore, a chi ha aspettato in lista d'attesa. Ogni scelta ha un prezzo: grazie per aver scelto di indagare.
+Ogni scelta ha un prezzo: grazie per aver scelto di indagare.
+
+Prossimamente su lucacrudi.com le foto più dettagliate della serata.
 
 Mandalo a chi era al tavolo con te.
 
@@ -21,7 +28,7 @@ Mandalo a chi era al tavolo con te.
 
 --- TESTO ALTERNATIVO ---
 1. Una sala con tavoli bianchi e partecipanti chini su documenti e fascicoli durante il gioco d'indagine, Torino, 13 dicembre 2026. Titolo: Il caso è stato riaperto. In rosso: Grazie a tutti voi.
-2. I tre tavoli Potere, Conoscenza e Intuizione al lavoro sui documenti durante il gioco. Testo: grazie ad Acquario Studios, Giulia Vola e VALE – Polo Culturale Valentino.
+2. Tre foto dei tavoli Potere, Conoscenza e Intuizione al lavoro durante il gioco. Testo: grazie a VALE – Polo Culturale Valentino, Acquario Studios, Giulia Vola, a tutti i partecipanti e a mia moglie. Prossimamente su lucacrudi.com le foto più dettagliate della serata.
 3. Luca Crudi con un fascicolo in mano, accanto a un leggio e a una libreria. Testo: Ogni scelta ha un prezzo. Grazie a chi ha scelto di indagare.
 
 Crediti foto: Luca Crudi (post-2026-12/foto/22_*.jpg).

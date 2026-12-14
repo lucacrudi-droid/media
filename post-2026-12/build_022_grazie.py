@@ -110,16 +110,20 @@ def grid_slide(page):
 
 # 3 · grazie a chi ci ha ospitato: i tre tavoli al lavoro (foto inviate da Luca il 14/12)
 def slide_tre_tavoli(page):
+    """Slide 2 (rivista 14/12 ore 14:50): i tre tavoli al lavoro in alto, poi tutti i ringraziamenti
+    (VALE, Acquario Studios, Giulia Vola, partecipanti, la moglie di Luca) e l'annuncio delle foto sul sito."""
     W, H, M = v.W, v.H, v.M
     img = Image.new("RGB", (W, H), v.PAPER)
-    g = 6; top_h = 430; bot_h = 324; ph = top_h + g + bot_h
-    pot = foto("22_gioco_potere.jpg").crop((0, 260, 2576, 1260))         # tavolo Potere
-    con = foto("22_gioco_conoscenza.jpg").crop((0, 150, 2576, 1750))     # tavolo Conoscenza
-    intu = foto("22_gioco_intuizione.jpg").crop((0, 250, 2576, 1850))    # tavolo Intuizione
-    img.paste(grade_vivo(pot, (W, top_h)), (0, 0))
-    hw = (W - g) // 2
-    img.paste(grade_vivo(con, (hw, bot_h)), (0, top_h + g))
-    img.paste(grade_vivo(intu, (W - hw - g, bot_h)), (hw + g, top_h + g))
+    g = 6; ph = 440
+    cw_ = (W - 2 * g) // 3
+    tavoli = [("22_gioco_potere.jpg", (640, 0, 2240, 1932)),
+              ("22_gioco_conoscenza.jpg", (300, 60, 1900, 1932)),
+              ("22_gioco_intuizione.jpg", (380, 100, 1980, 1932))]
+    x = 0
+    for i, (f, crop) in enumerate(tavoli):
+        w = cw_ if i < 2 else W - x
+        img.paste(grade_vivo(foto(f).crop(crop), (w, ph)), (x, 0))
+        x += w + g
     sh = Image.new("L", (W, 150), 0); sd = ImageDraw.Draw(sh)
     for y in range(150): sd.line([(0, y), (W, y)], fill=int(200 * (1 - y / 150) ** 0.7))
     img.paste(Image.new("RGB", (W, 150), v.INK), (0, 0), sh)
@@ -130,16 +134,30 @@ def slide_tre_tavoli(page):
     d.rectangle((W - M - cw - 10, cy - 5, W - M + 10, cy + 22), fill=v.INK)
     d.text((W - M - cw, cy), CRED, font=cf, fill=(235, 232, 225))
     d.rectangle([0, ph, W, ph + 6], fill=v.RED)
-    y = ph + 44
-    d.text((M, y), "GRAZIE A CHI CI HA APERTO LE PORTE", font=v.H_BOLD(60), fill=v.INK); y += 70
-    v.tracked(d, M, y, "ACQUARIO STUDIOS · GIULIA VOLA · VALE", v.B_MED(22), v.GOLD, 5); y += 50
-    bf = v.font("EBGaramond.ttf", 38)
-    body = ("Ad Acquario Studios e a Giulia Vola per averci accolto, e a VALE – Polo Culturale Valentino, "
-            "che ci ha voluti nella festa di apertura della nuova Biblioteca Centrale.")
-    for line in v.wrap(d, body, bf, W - 2 * M):
-        d.text((M, y), line, font=bf, fill=v.INK); y += 52
-    tags = "@acquariolibri  ·  @giuliavola_vola  ·  @valepoloculturale"
-    v.tracked(d, M, H - 140, tags.upper(), v.B_MED(20), v.RED, 3)
+    y = ph + 34
+    d.text((M, y), "GRAZIE", font=v.H_BOLD(84), fill=v.INK)
+    v.tracked(d, M + d.textlength("GRAZIE", font=v.H_BOLD(84)) + 26, y + 46, "A CHI HA RESO POSSIBILE LA SERATA",
+              v.B_MED(21), v.GOLD, 4)
+    y += 104
+    righe = [
+        ("VALE – Polo Culturale Valentino", "che ci ha voluti nella festa di apertura della nuova Biblioteca Centrale"),
+        ("Acquario Studios", "che ci ha aperto le porte di via Ormea"),
+        ("Giulia Vola", "per l'accoglienza e per aver reso possibile la serata"),
+        ("Tutti i partecipanti", "ai tavoli, da osservatori, in lista d'attesa"),
+        ("Mia moglie", "che mi ha sostenuto in tutto e per tutto"),
+    ]
+    nf = v.H_BOLD(36); rf = v.font("EBGaramond.ttf", 29)
+    for nome, perche in righe:
+        d.rectangle([M, y + 12, M + 8, y + 20], fill=v.RED)
+        d.text((M + 24, y), nome.upper(), font=nf, fill=v.INK)
+        d.text((M + 24, y + 42), perche, font=rf, fill=(60, 64, 66))
+        y += 92
+    # annuncio del sito
+    by = y + 10; bh = 116
+    d.rectangle([M, by, W - M, by + bh], fill=v.INK)
+    d.rectangle([M, by, M + 8, by + bh], fill=v.RED)
+    v.tracked(d, M + 36, by + 22, "PROSSIMAMENTE SU LUCACRUDI.COM", v.B_MED(24), v.GOLD, 5)
+    d.text((M + 36, by + 56), "Le foto più dettagliate della serata.", font=v.font("EBGaramond-Italic.ttf", 36), fill=v.PAPER)
     v.footer(d, page)
     return img
 
