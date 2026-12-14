@@ -11,18 +11,18 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageOps, ImageFilter
 
 # Foto di Luca (non d'archivio): trattamento più vivo e contrastato al posto del viraggio «archivio» (richiesta di Luca 14/12: «colori piatti e spenti»)
 def grade_vivo(photo, size):
+    # 14/12 (seconda revisione): luci naturali, come negli scatti originali; solo un leggero recupero di colore e nitidezza
     p = ImageOps.fit(photo.convert("RGB"), size, Image.LANCZOS, centering=(0.5, 0.45))
-    p = ImageOps.autocontrast(p, cutoff=1)
-    p = ImageEnhance.Color(p).enhance(1.28)
-    p = ImageEnhance.Contrast(p).enhance(1.16)
-    p = Image.blend(p, Image.new("RGB", size, (200, 120, 60)), 0.05)
-    return p.filter(ImageFilter.UnsharpMask(radius=2, percent=70, threshold=3))
+    p = ImageEnhance.Color(p).enhance(1.08)
+    p = ImageEnhance.Contrast(p).enhance(1.04)
+    return p.filter(ImageFilter.UnsharpMask(radius=1.5, percent=35, threshold=3))
 v.grade = grade_vivo
+v.vignette = lambda img, strength=0: img   # niente vignettatura: luci come negli scatti originali
 RED_VIVO = (226, 62, 72)
 
 def full_bleed(photo, kicker, title, red, page, credit, title_size=96):
     W, H, M = v.W, v.H, v.M
-    img = v.vignette(grade_vivo(photo, (W, H)), 0.18)
+    img = grade_vivo(photo, (W, H))
     shade = Image.new("L", (W, H), 0); sd = ImageDraw.Draw(shade)
     for y in range(H):
         a = int(190 * (1 - y / 170) ** 0.7) if y < 170 else 0
