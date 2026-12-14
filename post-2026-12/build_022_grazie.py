@@ -145,7 +145,7 @@ def slide_tre_tavoli(page):
          "nella festa di apertura della nuova Biblioteca Centrale"),
         ("Tutti i partecipanti", "per essere venuti, per aver partecipato attivamente e per aver indagato a fondo, "
          "ai tavoli e da osservatori"),
-        ("Mia moglie", "che mi ha sostenuto in tutto e per tutto: ha collaborato alla realizzazione "
+        ("Mia moglie Eleonora", "che mi ha sostenuto in tutto e per tutto: ha collaborato alla realizzazione "
          "del gioco e durante la serata mi ha fatto da spalla nella conduzione"),
     ]
     nf = v.H_BOLD(36); rf = v.font("EBGaramond.ttf", 29)
