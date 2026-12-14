@@ -1,4 +1,4 @@
-022 · Ringraziamento evento «Il prezzo di una scelta» — PROGRAMMATO SU METRICOOL lun 14/12/2026 18:30, pubblicazione automatica (post id 467884340 (aggiornato alle 16:17; prima 467874991, 467864470, 467835381, 467742124, 467718030, 467691515, 467683605, 467663442), uuid -4861237627375301234). Modificabile fino alla pubblicazione.
+022 · Ringraziamento evento «Il prezzo di una scelta» — PROGRAMMATO SU METRICOOL lun 14/12/2026 18:30, pubblicazione automatica (post id 467898191 (aggiornato alle 16:25; prima 467884340, 467874991, 467864470, 467835381, 467742124, 467718030, 467691515, 467683605, 467663442), uuid -4861237627375301234). Modificabile fino alla pubblicazione.
 Sostituisce l'extra di tendenza Voyager 1 proposto alle 12:16 (decaduto su richiesta di Luca).
 Formato: carosello 3 slide (14/12 ore 14:50: slide 2 con tutti i ringraziamenti, compresa la moglie di Luca, e l'annuncio delle foto su lucacrudi.com; 14/12 ore 14:30: tolta la slide dei meriti dei tavoli, da approfondire in un post successivo; il testo dei meriti resta in build_022_grazie.py, funzione grid_slide) nel feed, foto di Luca Crudi (rivisto 14/12: tolta la sala vuota; griglia dei tre tavoli Conoscenza, Potere, Intuizione; motto finale «Ogni scelta ha un prezzo.»).
 Tag sulle immagini: @acquariolibri (profilo di Acquario Libri / Acquario Studios), @giuliavola_vola, @valepoloculturale.
@@ -26,7 +26,7 @@ Mandalo a chi era al tavolo con te.
 
 --- TESTO ALTERNATIVO ---
 1. Una sala con tavoli bianchi e partecipanti chini su documenti e fascicoli durante il gioco d'indagine, Torino, 13 dicembre 2026. Titolo: Il caso è stato riaperto. In rosso: Grazie a tutti voi.
-2. Tre foto dei tavoli Potere, Conoscenza e Intuizione al lavoro durante il gioco. Testo: grazie ad Acquario Studios, Giulia Vola e VALE – Polo Culturale per l'ospitalità e la fiducia; a tutti i partecipanti per essere venuti, aver partecipato attivamente e indagato a fondo; a mia moglie Eleonora, che ha collaborato alla realizzazione del gioco e mi ha fatto da spalla nella conduzione. Prossimamente su lucacrudi.com le foto più dettagliate della serata.
+2. Tre foto dei tavoli Potere, Conoscenza e Intuizione al lavoro durante il gioco. Testo: grazie ad Acquario Studios, Giulia Vola e VALE – Polo Culturale per l'ospitalità e la fiducia e per averci voluti nel programma di apertura per l'inaugurazione della nuova Biblioteca Centrale; a tutti i partecipanti per essere venuti, aver partecipato attivamente e indagato a fondo; a mia moglie Eleonora, che ha collaborato alla realizzazione del gioco e mi ha fatto da spalla nella conduzione. Prossimamente su lucacrudi.com le foto più dettagliate della serata.
 3. Luca Crudi con un fascicolo in mano, accanto a un leggio e a una libreria. Testo: Ogni scelta ha un prezzo. Grazie a chi ha scelto di indagare.
 
 Crediti foto: Luca Crudi (post-2026-12/foto/22_*.jpg).
