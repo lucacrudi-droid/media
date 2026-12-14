@@ -61,7 +61,7 @@ CRED = "Foto Luca Crudi"
 tav = foto("22_tavoli_in_gioco.jpg")             # 1932×2576
 cover_src = tav.crop((0, 380, 1932, 2576))        # tavoli e giocatori a tutta pagina
 img = full_bleed(cover_src, "Torino · 13 dicembre 2026 · Acquario Studios",
-                 "Il caso è stato riaperto.", "Grazie a tutti voi.", "1/4", CRED, 104)
+                 "Il caso è stato riaperto.", "Grazie a tutti voi.", "1/3", CRED, 104)
 img.save(os.path.join(OUT, "022_grazie_1.png"), optimize=True)
 
 def grid_slide(page):
@@ -106,7 +106,7 @@ def grid_slide(page):
     return img
 
 # 2 · complimenti ai tavoli: i tre segnaposto e i meriti di ciascun tavolo
-grid_slide("2/4").save(os.path.join(OUT, "022_grazie_2.png"), optimize=True)
+# 14/12 ore 14:30: slide dei meriti dei tavoli TOLTA su richiesta di Luca («approfondiremo in un post successivo»); grid_slide resta qui per quel post.
 
 # 3 · grazie a chi ci ha ospitato: i tre tavoli al lavoro (foto inviate da Luca il 14/12)
 def slide_tre_tavoli(page):
@@ -143,11 +143,11 @@ def slide_tre_tavoli(page):
     v.footer(d, page)
     return img
 
-img = slide_tre_tavoli("3/4")
-img.save(os.path.join(OUT, "022_grazie_3.png"), optimize=True)
+img = slide_tre_tavoli("2/3")
+img.save(os.path.join(OUT, "022_grazie_2.png"), optimize=True)
 
 # 4 · grazie ai partecipanti: foto intera, testo minimo (motto rivisto 14/12)
 luca = foto("22_luca_crudi.jpg")                  # 1932×2576
-img = full_bleed(luca, None, "Ogni scelta ha un prezzo.", "Grazie a chi ha scelto di indagare.", "4/4", CRED, 88)
-img.save(os.path.join(OUT, "022_grazie_4.png"), optimize=True)
+img = full_bleed(luca, None, "Ogni scelta ha un prezzo.", "Grazie a chi ha scelto di indagare.", "3/3", CRED, 88)
+img.save(os.path.join(OUT, "022_grazie_3.png"), optimize=True)
 print("ok")
