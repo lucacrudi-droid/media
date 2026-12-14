@@ -7,7 +7,46 @@ import os, sys
 QUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(QUI, "..", "strumenti"))
 import stile_v2 as v
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageEnhance, ImageOps, ImageFilter
+
+# Foto di Luca (non d'archivio): trattamento più vivo e contrastato al posto del viraggio «archivio» (richiesta di Luca 14/12: «colori piatti e spenti»)
+def grade_vivo(photo, size):
+    p = ImageOps.fit(photo.convert("RGB"), size, Image.LANCZOS, centering=(0.5, 0.45))
+    p = ImageOps.autocontrast(p, cutoff=1)
+    p = ImageEnhance.Color(p).enhance(1.28)
+    p = ImageEnhance.Contrast(p).enhance(1.16)
+    p = Image.blend(p, Image.new("RGB", size, (200, 120, 60)), 0.05)
+    return p.filter(ImageFilter.UnsharpMask(radius=2, percent=70, threshold=3))
+v.grade = grade_vivo
+RED_VIVO = (226, 62, 72)
+
+def full_bleed(photo, kicker, title, red, page, credit, title_size=96):
+    W, H, M = v.W, v.H, v.M
+    img = v.vignette(grade_vivo(photo, (W, H)), 0.18)
+    shade = Image.new("L", (W, H), 0); sd = ImageDraw.Draw(shade)
+    for y in range(H):
+        a = int(190 * (1 - y / 170) ** 0.7) if y < 170 else 0
+        if y > H - 760: a = max(a, int(248 * min(1, (y - (H - 760)) / 470) ** 1.1))
+        sd.line([(0, y), (W, y)], fill=a)
+    img.paste(Image.new("RGB", (W, H), v.INK), (0, 0), shade)
+    d = ImageDraw.Draw(img)
+    v.tracked(d, M, 52, RUB.upper(), v.B_MED(22), v.PAPER, 5)
+    v.tracked(d, W - M - v.tw(d, NUM, v.B_MED(22), 5), 52, NUM, v.B_MED(22), v.PAPER, 5)
+    tf = v.H_BOLD(title_size)
+    lines = v.wrap(d, title.upper(), tf, W - 2 * M)
+    y = H - 175 - 70 - len(lines) * title_size
+    cf = v.B_LIGHT(16); cw = d.textlength(credit, font=cf)
+    d.rectangle((W - M - cw - 10, y - 150, W - M + 10, y - 123), fill=v.INK)
+    d.text((W - M - cw, y - 145), credit, font=cf, fill=(235, 232, 225))
+    d.rectangle([M, y - 70, M + 140, y - 62], fill=RED_VIVO)
+    if kicker:
+        v.tracked(d, M, y - 42, kicker.upper(), v.B_MED(24), v.GOLD, 5)
+    for line in lines:
+        d.text((M, y), line, font=tf, fill=v.PAPER); y += title_size
+    d.text((M, y + 10), red, font=v.font("EBGaramond-Italic.ttf", 50), fill=RED_VIVO)
+    v.tracked(d, M, H - 92, "LUCA CRUDI", v.H_SEMI(26), v.PAPER, 7)
+    d.text((W - M - d.textlength(page, font=v.B_REG(22)), H - 90), page, font=v.B_REG(22), fill=v.GOLD)
+    return img
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else QUI
 os.makedirs(OUT, exist_ok=True)
@@ -20,9 +59,9 @@ CRED = "Foto Luca Crudi"
 
 # 1 · copertina: la sala durante l'indagine (fascia centrale della foto verticale)
 tav = foto("22_tavoli_in_gioco.jpg")             # 1932×2576
-cover_src = tav.crop((0, 800, 1932, 2230))        # tavoli e giocatori, senza soffitto
-img = v.photo_cover(cover_src, RUB, NUM, "Torino · ieri sera · Acquario Studios",
-                    "Il caso è stato riaperto.", "Grazie a tutti voi.", CRED, page="1/3")
+cover_src = tav.crop((0, 380, 1932, 2576))        # tavoli e giocatori a tutta pagina
+img = full_bleed(cover_src, "Torino · ieri sera · Acquario Studios",
+                 "Il caso è stato riaperto.", "Grazie a tutti voi.", "1/3", CRED, 104)
 img.save(os.path.join(OUT, "022_grazie_1.png"), optimize=True)
 
 # 2 · complimenti ai tavoli + grazie a chi ci ha ospitato (testo della ex slide 3, foto tolta su richiesta di Luca 14/12)
@@ -34,32 +73,11 @@ img = v.photo_text_slide(intu, (150, 350, 2350, 1600), RUB, NUM,
     "che ci ha voluti nella festa di apertura della nuova Biblioteca Centrale.", page="2/3", credit=CRED)
 d = ImageDraw.Draw(img)
 tags = "@acquariolibri  ·  @giuliavola_vola  ·  @valepoloculturale"
-v.tracked(d, v.M, v.H - 150, tags.upper(), v.B_MED(20), v.GOLD, 3)
+v.tracked(d, v.M, v.H - 150, tags.upper(), v.B_MED(20), v.RED, 3)
 img.save(os.path.join(OUT, "022_grazie_2.png"), optimize=True)
 
 # 3 · grazie ai partecipanti: foto intera, testo minimo
 luca = foto("22_luca_crudi.jpg")                  # 1932×2576
-W, H, M = v.W, v.H, v.M
-img = v.vignette(v.grade(luca, (W, H)), 0.25)
-shade = Image.new("L", (W, H), 0)
-sd = ImageDraw.Draw(shade)
-for y in range(H):
-    a = 0
-    if y < 160: a = int(200 * (1 - y / 160) ** 0.7)
-    if y > H - 470: a = max(a, int(225 * ((y - (H - 470)) / 470) ** 0.9))
-    sd.line([(0, y), (W, y)], fill=a)
-img.paste(Image.new("RGB", (W, H), v.INK), (0, 0), shade)
-d = ImageDraw.Draw(img)
-v.tracked(d, M, 52, RUB.upper(), v.B_MED(22), v.PAPER, 5)
-v.tracked(d, W - M - v.tw(d, NUM, v.B_MED(22), 5), 52, NUM, v.B_MED(22), v.PAPER, 5)
-cf = v.B_LIGHT(16); cw = d.textlength(CRED, font=cf)
-cy = H - 400
-d.rectangle((W - M - cw - 10, cy - 5, W - M + 10, cy + 22), fill=v.INK)
-d.text((W - M - cw, cy), CRED, font=cf, fill=(235, 232, 225))
-d.rectangle([M, H - 330, M + 120, H - 324], fill=v.RED)
-d.text((M, H - 300), "OLTRE OGNI ASPETTATIVA.", font=v.H_BOLD(84), fill=v.PAPER)
-d.text((M, H - 200), "Grazie a ogni investigatore.", font=v.font("EBGaramond-Italic.ttf", 46), fill=(232, 150, 150))
-v.tracked(d, M, H - 92, "LUCA CRUDI", v.H_SEMI(26), v.PAPER, 7)
-d.text((W - M - d.textlength("3/3", font=v.B_REG(22)), H - 90), "3/3", font=v.B_REG(22), fill=v.GOLD)
+img = full_bleed(luca, None, "Oltre ogni aspettativa.", "Grazie a ogni investigatore.", "3/3", CRED, 88)
 img.save(os.path.join(OUT, "022_grazie_3.png"), optimize=True)
 print("ok")
