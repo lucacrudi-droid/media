@@ -142,7 +142,7 @@ def slide_tre_tavoli(page):
     righe = [   # 14/12 ore 16:15: testi rivisti da Luca (ospitalità e fiducia; partecipanti attivi)
         ("Acquario Studios, Giulia Vola e VALE – Polo Culturale",
          "per l'ospitalità e la fiducia: ci avete aperto le porte e ci avete voluti "
-         "nella festa di apertura della nuova Biblioteca Centrale"),
+         "nel programma di apertura per l'inaugurazione della nuova Biblioteca Centrale"),
         ("Tutti i partecipanti", "per essere venuti, per aver partecipato attivamente e per aver indagato a fondo, "
          "ai tavoli e da osservatori"),
         ("Mia moglie Eleonora", "che mi ha sostenuto in tutto e per tutto: ha collaborato alla realizzazione "
