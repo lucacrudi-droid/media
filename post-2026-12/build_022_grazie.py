@@ -108,14 +108,42 @@ def grid_slide(page):
 # 2 · complimenti ai tavoli: i tre segnaposto e i meriti di ciascun tavolo
 grid_slide("2/4").save(os.path.join(OUT, "022_grazie_2.png"), optimize=True)
 
-# 3 · grazie a chi ci ha ospitato: dettaglio della sala durante il gioco
-img = v.photo_text_slide(tav, (230, 1000, 1700, 1660), RUB, NUM,
-    "Grazie a chi ci ha aperto le porte", "Acquario Studios · Giulia Vola · VALE",
-    "Ad Acquario Studios e a Giulia Vola per averci accolto, e a VALE – Polo Culturale Valentino, "
-    "che ci ha voluti nella festa di apertura della nuova Biblioteca Centrale.", page="3/4", credit=CRED)
-d = ImageDraw.Draw(img)
-tags = "@acquariolibri  ·  @giuliavola_vola  ·  @valepoloculturale"
-v.tracked(d, v.M, v.H - 150, tags.upper(), v.B_MED(20), v.RED, 3)
+# 3 · grazie a chi ci ha ospitato: i tre tavoli al lavoro (foto inviate da Luca il 14/12)
+def slide_tre_tavoli(page):
+    W, H, M = v.W, v.H, v.M
+    img = Image.new("RGB", (W, H), v.PAPER)
+    g = 6; top_h = 430; bot_h = 324; ph = top_h + g + bot_h
+    pot = foto("22_gioco_potere.jpg").crop((0, 260, 2576, 1260))         # tavolo Potere
+    con = foto("22_gioco_conoscenza.jpg").crop((0, 150, 2576, 1750))     # tavolo Conoscenza
+    intu = foto("22_gioco_intuizione.jpg").crop((0, 250, 2576, 1850))    # tavolo Intuizione
+    img.paste(grade_vivo(pot, (W, top_h)), (0, 0))
+    hw = (W - g) // 2
+    img.paste(grade_vivo(con, (hw, bot_h)), (0, top_h + g))
+    img.paste(grade_vivo(intu, (W - hw - g, bot_h)), (hw + g, top_h + g))
+    sh = Image.new("L", (W, 150), 0); sd = ImageDraw.Draw(sh)
+    for y in range(150): sd.line([(0, y), (W, y)], fill=int(200 * (1 - y / 150) ** 0.7))
+    img.paste(Image.new("RGB", (W, 150), v.INK), (0, 0), sh)
+    d = ImageDraw.Draw(img)
+    v.tracked(d, M, 52, RUB.upper(), v.B_MED(22), v.PAPER, 5)
+    v.tracked(d, W - M - v.tw(d, NUM, v.B_MED(22), 5), 52, NUM, v.B_MED(22), v.PAPER, 5)
+    cf = v.B_LIGHT(16); cw = d.textlength(CRED, font=cf); cy = ph - 34
+    d.rectangle((W - M - cw - 10, cy - 5, W - M + 10, cy + 22), fill=v.INK)
+    d.text((W - M - cw, cy), CRED, font=cf, fill=(235, 232, 225))
+    d.rectangle([0, ph, W, ph + 6], fill=v.RED)
+    y = ph + 44
+    d.text((M, y), "GRAZIE A CHI CI HA APERTO LE PORTE", font=v.H_BOLD(60), fill=v.INK); y += 70
+    v.tracked(d, M, y, "ACQUARIO STUDIOS · GIULIA VOLA · VALE", v.B_MED(22), v.GOLD, 5); y += 50
+    bf = v.font("EBGaramond.ttf", 38)
+    body = ("Ad Acquario Studios e a Giulia Vola per averci accolto, e a VALE – Polo Culturale Valentino, "
+            "che ci ha voluti nella festa di apertura della nuova Biblioteca Centrale.")
+    for line in v.wrap(d, body, bf, W - 2 * M):
+        d.text((M, y), line, font=bf, fill=v.INK); y += 52
+    tags = "@acquariolibri  ·  @giuliavola_vola  ·  @valepoloculturale"
+    v.tracked(d, M, H - 140, tags.upper(), v.B_MED(20), v.RED, 3)
+    v.footer(d, page)
+    return img
+
+img = slide_tre_tavoli("3/4")
 img.save(os.path.join(OUT, "022_grazie_3.png"), optimize=True)
 
 # 4 · grazie ai partecipanti: foto intera, testo minimo (motto rivisto 14/12)
