@@ -141,8 +141,7 @@ def slide_tre_tavoli(page):
     y += 104
     righe = [
         ("VALE – Polo Culturale Valentino", "che ci ha voluti nella festa di apertura della nuova Biblioteca Centrale"),
-        ("Acquario Studios", "che ci ha aperto le porte di via Ormea"),
-        ("Giulia Vola", "per l'accoglienza e per aver reso possibile la serata"),
+        ("Acquario Studios e Giulia Vola", "per l'accoglienza e per aver reso possibile la serata"),
         ("Tutti i partecipanti", "ai tavoli, da osservatori, in lista d'attesa"),
         ("Mia moglie", "che mi ha sostenuto in tutto e per tutto"),
     ]
@@ -151,7 +150,7 @@ def slide_tre_tavoli(page):
         d.rectangle([M, y + 12, M + 8, y + 20], fill=v.RED)
         d.text((M + 24, y), nome.upper(), font=nf, fill=v.INK)
         d.text((M + 24, y + 42), perche, font=rf, fill=(60, 64, 66))
-        y += 92
+        y += 104
     # annuncio del sito
     by = y + 10; bh = 116
     d.rectangle([M, by, W - M, by + bh], fill=v.INK)
